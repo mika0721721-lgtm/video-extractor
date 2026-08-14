@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+
+# 下载/输出
+downloads/
+*.mp3
+*.wav
+*.m4a
+*.ogg
+*.flac
+*.srt
+*.ass
+*.vtt
+*.png
+*.jpg
+*.bmp
+
+# 系统
+.DS_Store
