@@ -8,6 +8,7 @@ from pathlib import Path
 
 from . import __version__
 from .audio import extract_audio
+from .clip import extract_clip
 from .download import DownloadError, download_video, get_video_info
 from .frames import extract_frames, extract_single_frame
 from .subtitles import extract_subtitle, list_subtitles
@@ -76,6 +77,17 @@ ps.add_argument("-f", "--format", dest="fmt", default="srt",
 ps.add_argument("-o", "--out", help="输出目录")
 ps.add_argument("-q", "--quiet", action="store_true", help="静默日志")
 
+# ---- clip ----
+pc = SUBS.add_parser("clip", help="截取视频片段 (支持多个文件)")
+pc.add_argument("input", nargs="+", help="视频路径, 可多个/目录")
+pc.add_argument("-r", "--recursive", action="store_true", help="输入为目录时递归查找")
+pc.add_argument("-s", "--start", required=True, help="开始时间, 如 1:30")
+pc.add_argument("-e", "--end", required=True, help="结束时间, 如 2:45")
+pc.add_argument("--height", type=int, choices=[144, 240, 360, 480, 720, 1080],
+                help="输出画质高度, 不指定则保持原画")
+pc.add_argument("-o", "--out", help="输出目录")
+pc.add_argument("-q", "--quiet", action="store_true", help="静默日志")
+
 # ---- download ----
 pd = SUBS.add_parser("download", help="下载在线视频 (yt-dlp)")
 pd.add_argument("url", help="视频链接, 支持空格分隔多个 URL")
@@ -105,6 +117,11 @@ pb.add_argument("-q", "--quiet", action="store_true", help="静默日志")
 
 # ---- gui ----
 pg = SUBS.add_parser("gui", help="启动图形界面")
+
+# ---- web ----
+pw = SUBS.add_parser("web", help="启动 Web 后端 (Python 提取服务)")
+pw.add_argument("--host", default="0.0.0.0", help="监听地址 (默认 0.0.0.0)")
+pw.add_argument("--port", type=int, default=8080, help="监听端口 (默认 8080)")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -146,6 +163,10 @@ def _dispatch(args: argparse.Namespace) -> int:
             else:
                 extract_subtitle(video, stream_index=args.index, fmt=args.fmt,
                                  out_dir=args.out, quiet=args.quiet)
+    elif args.command == "clip":
+        for video in _video_files(args.input, args.recursive):
+            extract_clip(video, start=args.start, end=args.end, height=args.height,
+                         out_dir=args.out, quiet=args.quiet)
     elif args.command == "download":
         if args.info:
             info_video(args.url, args.proxy)
@@ -157,6 +178,8 @@ def _dispatch(args: argparse.Namespace) -> int:
         return _run_batch(args)
     elif args.command == "gui":
         return _run_gui()
+    elif args.command == "web":
+        return _run_web(args)
     else:
         PARSER.print_help()
         return 1
@@ -202,6 +225,13 @@ def _run_gui() -> int:
     from .gui import launch
 
     launch()
+    return 0
+
+
+def _run_web(args: argparse.Namespace) -> int:
+    from ..server import app
+
+    app.run(host=args.host, port=args.port, debug=False, threaded=True)
     return 0
 
 

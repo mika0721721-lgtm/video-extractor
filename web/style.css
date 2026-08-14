@@ -78,12 +78,15 @@ body {
   font-size: 14px;
 }
 .tab.active { background: var(--card2); color: var(--text); border-color: var(--accent); }
+.hidden { display: none !important; }
 
 .panel { display: none; flex-direction: column; gap: 14px; }
 .panel.active { display: flex; }
 
 .row { display: flex; align-items: center; gap: 8px; }
 .row label { font-size: 13px; color: var(--dim); min-width: 34px; }
+.checkbox-label { display: flex; align-items: center; gap: 6px; min-width: 0 !important; cursor: pointer; }
+.checkbox-label input { width: 16px; height: 16px; accent-color: var(--accent); }
 
 select, input[type="text"] {
   background: var(--card2);

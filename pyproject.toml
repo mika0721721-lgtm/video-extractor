@@ -9,6 +9,7 @@ description = "全能视频提取工具: 音频/帧/字幕/在线下载"
 requires-python = ">=3.9"
 dependencies = [
     "yt-dlp>=2024.1.1",
+    "flask>=3.0",
 ]
 
 [project.optional-dependencies]

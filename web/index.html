@@ -28,6 +28,7 @@
       <button class="tab" data-tab="frame">🖼️ 抽帧</button>
       <button class="tab" data-tab="clip">✂️ 片段</button>
       <button class="tab" data-tab="subtitle">📝 字幕</button>
+      <button class="tab hidden" id="dlTab" data-tab="download">⬇️ 下载</button>
     </nav>
 
     <!-- 音频页签 -->
@@ -106,6 +107,29 @@
       <div class="file-info">从视频中提取内嵌字幕流（需视频自带字幕，如 ASS/SRT/mov_text）</div>
     </section>
 
+    <!-- 下载页签 -->
+    <section id="panel-download" class="card panel">
+      <div class="row">
+        <label>链接</label>
+        <input id="dlUrl" type="url" placeholder="粘贴 B站/YouTube 视频链接">
+      </div>
+      <div class="row">
+        <label>画质</label>
+        <select id="dlQuality">
+          <option value="best">最佳</option>
+          <option value="1080">1080P</option>
+          <option value="720">720P</option>
+          <option value="480">480P</option>
+        </select>
+      </div>
+      <div class="row">
+        <label class="checkbox-label"><input type="checkbox" id="dlAudio"> 只下音频 (MP3)</label>
+        <label class="checkbox-label"><input type="checkbox" id="dlSub"> 同时下字幕</label>
+      </div>
+      <button id="runDownload" class="btn primary big">开始下载</button>
+      <div class="file-info">此功能需要 Python 后端服务（本页自动检测）。</div>
+    </section>
+
     <!-- 进度 & 日志 -->
     <section class="card">
       <div class="progress-track"><div id="progressBar" class="progress-fill"></div></div>
@@ -115,7 +139,7 @@
   </main>
 
   <footer class="foot">
-    视频在本机浏览器处理，不上传 · <a href="https://github.com/mika0721721-lgtm/video-extractor" target="_blank">源码</a>
+    有 Python 后端时由服务器处理（支持在线下载）· 否则在本机浏览器处理 · <a href="https://github.com/mika0721721-lgtm/video-extractor" target="_blank">源码</a>
   </footer>
 
   <script src="vendor/ffmpeg.js"></script>
