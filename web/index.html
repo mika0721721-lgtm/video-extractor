@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1115">
+  <title>视频提取工具 · Web</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>🎬 视频提取工具</h1>
+    <span id="engineStatus" class="badge loading">引擎加载中…</span>
+  </header>
+
+  <main class="wrap">
+    <!-- 文件选择 -->
+    <section class="card file-card">
+      <input type="file" id="fileInput" accept="video/*,.mkv,.mov,.avi,.webm,.flv,.ts,.m4v,.wmv" hidden>
+      <button id="pickBtn" class="btn primary big">📂 选择视频</button>
+      <div id="fileInfo" class="file-info">未选择文件</div>
+    </section>
+
+    <!-- 页签 -->
+    <nav class="tabs">
+      <button class="tab active" data-tab="audio">🎵 音频</button>
+      <button class="tab" data-tab="frame">🖼️ 抽帧</button>
+    </nav>
+
+    <!-- 音频页签 -->
+    <section id="panel-audio" class="card panel active">
+      <div class="row">
+        <label>格式</label>
+        <select id="audioFmt">
+          <option value="mp3">MP3</option>
+          <option value="wav">WAV</option>
+          <option value="ogg">OGG</option>
+        </select>
+      </div>
+      <div class="row">
+        <label>起</label>
+        <input id="audioStart" type="text" placeholder="可选 1:30">
+        <label>止</label>
+        <input id="audioEnd" type="text" placeholder="可选 2:45">
+      </div>
+      <button id="runAudio" class="btn primary big">提取音频</button>
+    </section>
+
+    <!-- 抽帧页签 -->
+    <section id="panel-frame" class="card panel">
+      <div class="row">
+        <label>模式</label>
+        <select id="frameMode">
+          <option value="interval">按间隔</option>
+          <option value="times">指定时间点</option>
+          <option value="single">单帧</option>
+        </select>
+      </div>
+      <div class="row">
+        <label>参数</label>
+        <input id="frameVal" type="text" value="5" placeholder="间隔秒 / 0:05,1:30 / 1:30">
+      </div>
+      <div class="row">
+        <label>格式</label>
+        <select id="frameExt">
+          <option value="jpg">JPG</option>
+          <option value="png">PNG</option>
+        </select>
+      </div>
+      <button id="runFrame" class="btn primary big">提取帧</button>
+    </section>
+
+    <!-- 进度 & 日志 -->
+    <section class="card">
+      <div class="progress-track"><div id="progressBar" class="progress-fill"></div></div>
+      <div id="logBox" class="log-box"></div>
+      <div id="results" class="results"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    视频在本机浏览器处理，不上传 · <a href="https://github.com/mika0721721-lgtm/video-extractor" target="_blank">源码</a>
+  </footer>
+
+  <script src="vendor/ffmpeg.js"></script>
+  <script src="vendor/util.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

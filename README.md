@@ -13,6 +13,14 @@
 | `batch` | 批量处理目录下的所有视频 |
 | `gui` | 图形界面（选文件/填参数/一键执行，支持批量） |
 
+## 🌐 网页版（手机/电脑直接访问）
+
+无需安装，浏览器打开即用：**视频在本机浏览器处理，不上传服务器**。
+
+- 地址: `https://mika0721721-lgtm.github.io/video-extractor/`
+- 功能: 提取音频（mp3/wav/ogg）、按间隔/时间点/单帧抽帧
+- 源码在 `web/` 目录，基于 [ffmpeg.wasm](https://ffmpeg.wasm.org)
+
 > GUI 需要 `tkinter`：Ubuntu 安装 `sudo apt install python3-tk`。
 
 ## 依赖
