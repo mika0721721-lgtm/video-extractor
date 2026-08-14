@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import io
 import json
+import os
 import shutil
 import tempfile
 import zipfile
@@ -182,8 +183,8 @@ def download():
 
 
 def main() -> None:
-    host = "0.0.0.0"
-    port = 8080
+    host = os.environ.get("HOST", "0.0.0.0")
+    port = int(os.environ.get("PORT", "8080"))
     print(f"视频提取工具后端启动: http://{host}:{port}")
     print(f"ffmpeg: {shutil.which('ffmpeg')}")
     app.run(host=host, port=port, debug=False, threaded=True)

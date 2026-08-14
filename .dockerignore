@@ -1,0 +1,11 @@
+# Docker 构建忽略文件
+.git
+.venv
+__pycache__
+*.pyc
+downloads
+web/vendor/ffmpeg.js
+web/vendor/814.ffmpeg.js
+web/vendor/util.js
+test*.mp4
+*.log

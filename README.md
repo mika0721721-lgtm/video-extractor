@@ -29,12 +29,27 @@
 
 ### 部署 Python 后端（长期在线）
 
+**本地跑**
 ```bash
-pip install -r requirements.txt   # flask + yt-dlp
+pip install -r requirements.txt   # flask + gunicorn + yt-dlp
 python3 server.py                  # 默认 0.0.0.0:8080
 ```
 
-也可部署到任意 PaaS（Render/Koyeb/Fly.io 等），`server.py` 是标准 Flask 应用。
+**生产（gunicorn）**
+```bash
+gunicorn --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 600 server:app
+```
+
+**免费云一键部署**（任选，配置已内置）：
+
+| 平台 | 配置 | 免费特点 |
+|---|---|---|
+| Render | `render.yaml` | 免费但闲置 15 分钟休眠，首次访问需等唤醒 |
+| Koyeb | `koyeb.yaml` | 免费持续在线不休眠，需 Docker Hub/GHCR 镜像 |
+| Fly.io | `fly.toml` | 免费额度自动停起，`fly launch` 部署 |
+
+Docker 部署：`docker build -t video-extractor . && docker run -p 8080:8080 video-extractor`
+
 有后端后网页的"⬇️ 下载"页签自动出现，可在线下载 B站/YouTube 视频。
 
 > GUI 需要 `tkinter`：Ubuntu 安装 `sudo apt install python3-tk`。
