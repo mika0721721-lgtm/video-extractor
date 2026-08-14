@@ -26,6 +26,8 @@
     <nav class="tabs">
       <button class="tab active" data-tab="audio">🎵 音频</button>
       <button class="tab" data-tab="frame">🖼️ 抽帧</button>
+      <button class="tab" data-tab="clip">✂️ 片段</button>
+      <button class="tab" data-tab="subtitle">📝 字幕</button>
     </nav>
 
     <!-- 音频页签 -->
@@ -69,6 +71,39 @@
         </select>
       </div>
       <button id="runFrame" class="btn primary big">提取帧</button>
+    </section>
+
+    <!-- 片段页签 -->
+    <section id="panel-clip" class="card panel">
+      <div class="row">
+        <label>起</label>
+        <input id="clipStart" type="text" placeholder="必填 1:30">
+        <label>止</label>
+        <input id="clipEnd" type="text" placeholder="必填 2:45">
+      </div>
+      <div class="row">
+        <label>画质</label>
+        <select id="clipQuality">
+          <option value="1080">1080P</option>
+          <option value="720">720P</option>
+          <option value="480">480P</option>
+          <option value="src">保持原画</option>
+        </select>
+      </div>
+      <button id="runClip" class="btn primary big">截取片段</button>
+    </section>
+
+    <!-- 字幕页签 -->
+    <section id="panel-subtitle" class="card panel">
+      <div class="row">
+        <label>格式</label>
+        <select id="subFmt">
+          <option value="srt">SRT</option>
+          <option value="vtt">WebVTT</option>
+        </select>
+      </div>
+      <button id="runSubtitle" class="btn primary big">提取字幕</button>
+      <div class="file-info">从视频中提取内嵌字幕流（需视频自带字幕，如 ASS/SRT/mov_text）</div>
     </section>
 
     <!-- 进度 & 日志 -->

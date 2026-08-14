@@ -18,8 +18,9 @@
 无需安装，浏览器打开即用：**视频在本机浏览器处理，不上传服务器**。
 
 - 地址: `https://mika0721721-lgtm.github.io/video-extractor/`
-- 功能: 提取音频（mp3/wav/ogg）、按间隔/时间点/单帧抽帧
+- 功能: 提取音频（mp3/wav/ogg）、按间隔/时间点/单帧抽帧、截取视频片段（可缩放画质）、提取内嵌字幕（srt/vtt）
 - 源码在 `web/` 目录，基于 [ffmpeg.wasm](https://ffmpeg.wasm.org)
+- ⚠️ 在线视频**下载**（B站/YouTube）需要服务器/命令行，浏览器端做不到 → 用下方 CLI 版 `download` 命令
 
 > GUI 需要 `tkinter`：Ubuntu 安装 `sudo apt install python3-tk`。
 

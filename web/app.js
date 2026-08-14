@@ -156,6 +156,8 @@ function setBusy(v) {
   busy = v;
   $("runAudio").disabled = v;
   $("runFrame").disabled = v;
+  $("runClip").disabled = v;
+  $("runSubtitle").disabled = v;
   $("pickBtn").disabled = v;
 }
 
@@ -307,6 +309,83 @@ $("runFrame").addEventListener("click", async () => {
     ffmpeg.deleteFile(inName);
   } catch (e) {
     appendLog("处理失败: " + (e.message || e), "err");
+  } finally {
+    setBusy(false);
+  }
+});
+
+/* ---- 截取片段 ---- */
+$("runClip").addEventListener("click", async () => {
+  if (busy) return;
+  if (!(await requireFile())) return;
+  await loadEngine();
+  const start = $("clipStart").value.trim();
+  const end = $("clipEnd").value.trim();
+  const quality = $("clipQuality").value;
+  if (!start || !end) {
+    appendLog("请填写起止时间。", "err");
+    return;
+  }
+  const s = parseSeconds(start);
+  const e = parseSeconds(end);
+  if (isNaN(s) || isNaN(e) || e <= s) {
+    appendLog("时间无效或结束时间需大于开始时间。", "err");
+    return;
+  }
+  const suffix = mkSuffix();
+  const outName = currentFile.name.replace(extOf(currentFile.name), "") + "_clip" + suffix + ".mp4";
+  resultsEl.innerHTML = "";
+  logBox.innerHTML = "";
+  appendLog(`开始截取片段 ${start} ~ ${end}`);
+  setBusy(true);
+  setProgress(0);
+  try {
+    const inName = inputName(currentFile);
+    await ffmpeg.writeFile(inName, await FFmpegUtil.fetchFile(currentFile));
+    const vf = quality === "src" ? [] : ["-vf", "scale=-2:" + quality];
+    const args = ["-ss", String(s), "-to", String(e), "-i", inName,
+      "-c:v", "libx264", "-preset", "fast", "-crf", "23",
+      "-c:a", "aac", "-b:a", "128k", ...vf, outName];
+    await ffmpeg.exec(args);
+    const data = await ffmpeg.readFile(outName);
+    setProgress(100);
+    appendLog("片段截取完成 ✓", "ok");
+    addResult(outName, `${start} ~ ${end}`);
+    await saveFile(outName, data);
+    ffmpeg.deleteFile(inName);
+  } catch (e) {
+    appendLog("处理失败: " + (e.message || e), "err");
+  } finally {
+    setBusy(false);
+  }
+});
+
+/* ---- 提取字幕 ---- */
+$("runSubtitle").addEventListener("click", async () => {
+  if (busy) return;
+  if (!(await requireFile())) return;
+  await loadEngine();
+  const fmt = $("subFmt").value;
+  const suffix = mkSuffix();
+  const outName = currentFile.name.replace(extOf(currentFile.name), "") + "_sub" + suffix + "." + fmt;
+  resultsEl.innerHTML = "";
+  logBox.innerHTML = "";
+  appendLog("正在提取字幕流…");
+  setBusy(true);
+  setProgress(0);
+  try {
+    const inName = inputName(currentFile);
+    await ffmpeg.writeFile(inName, await FFmpegUtil.fetchFile(currentFile));
+    const args = ["-i", inName, "-map", "0:s:0", "-c:s", fmt, outName];
+    await ffmpeg.exec(args);
+    const data = await ffmpeg.readFile(outName);
+    setProgress(100);
+    appendLog("字幕提取完成 ✓", "ok");
+    addResult(outName, fmt.toUpperCase());
+    await saveFile(outName, data);
+    ffmpeg.deleteFile(inName);
+  } catch (e) {
+    appendLog("提取失败: 视频可能没有字幕流。 " + (e.message || e), "err");
   } finally {
     setBusy(false);
   }
