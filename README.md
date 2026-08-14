@@ -12,15 +12,30 @@
 | `download` | 用 yt-dlp 下载在线视频（YouTube/B站/TikTok 等） |
 | `batch` | 批量处理目录下的所有视频 |
 | `gui` | 图形界面（选文件/填参数/一键执行，支持批量） |
+| `clip` | 截取视频片段（可缩放画质） |
+| `web` | 启动 Python Web 后端服务 |
 
-## 🌐 网页版（手机/电脑直接访问）
+## 🌐 网页版
 
-无需安装，浏览器打开即用：**视频在本机浏览器处理，不上传服务器**。
+两种模式，同一页面自动切换：
 
-- 地址: `https://mika0721721-lgtm.github.io/video-extractor/`
-- 功能: 提取音频（mp3/wav/ogg）、按间隔/时间点/单帧抽帧、截取视频片段（可缩放画质）、提取内嵌字幕（srt/vtt）
-- 源码在 `web/` 目录，基于 [ffmpeg.wasm](https://ffmpeg.wasm.org)
-- ⚠️ 在线视频**下载**（B站/YouTube）需要服务器/命令行，浏览器端做不到 → 用下方 CLI 版 `download` 命令
+| 模式 | 说明 |
+|---|---|
+| **Python 后端** | 部署 `server.py`（Flask），页面自动检测到后端 → 由服务器处理，**支持在线下载** |
+| **本地模式** | 无后端时（如 GitHub Pages 静态托管），用浏览器内 [ffmpeg.wasm](https://ffmpeg.wasm.org) 处理，上传不上服务器 |
+
+- 静态地址: `https://mika0721721-lgtm.github.io/video-extractor/`（本地模式）
+- 启动后端: `python3 server.py`（默认 http://0.0.0.0:8080），或 `video-extractor web`
+
+### 部署 Python 后端（长期在线）
+
+```bash
+pip install -r requirements.txt   # flask + yt-dlp
+python3 server.py                  # 默认 0.0.0.0:8080
+```
+
+也可部署到任意 PaaS（Render/Koyeb/Fly.io 等），`server.py` 是标准 Flask 应用。
+有后端后网页的"⬇️ 下载"页签自动出现，可在线下载 B站/YouTube 视频。
 
 > GUI 需要 `tkinter`：Ubuntu 安装 `sudo apt install python3-tk`。
 
@@ -79,6 +94,11 @@ video-extractor download "URL" --info                                     # 只�
 video-extractor batch ./videos --mode audio -f mp3                       # 全部提取音频
 video-extractor batch ./videos --mode frame --interval 5 -e .jpg         # 全部按间隔抽帧
 video-extractor batch ./videos --mode subtitle -r -o subs                # 递归扫描提取字幕
+```
+
+### 截取片段
+```bash
+video-extractor clip input.mp4 -s 1:30 -e 2:45 --height 720
 ```
 
 ### 图形界面
