@@ -13,46 +13,6 @@
 | `batch` | 批量处理目录下的所有视频 |
 | `gui` | 图形界面（选文件/填参数/一键执行，支持批量） |
 | `clip` | 截取视频片段（可缩放画质） |
-| `web` | 启动 Python Web 后端服务 |
-
-## 🌐 网页版
-
-两种模式，同一页面自动切换：
-
-| 模式 | 说明 |
-|---|---|
-| **Python 后端** | 部署 `server.py`（Flask），页面自动检测到后端 → 由服务器处理，**支持在线下载** |
-| **本地模式** | 无后端时（如 GitHub Pages 静态托管），用浏览器内 [ffmpeg.wasm](https://ffmpeg.wasm.org) 处理，上传不上服务器 |
-
-- 静态地址: `https://mika0721721-lgtm.github.io/video-extractor/`（本地模式）
-- 启动后端: `python3 server.py`（默认 http://0.0.0.0:8080），或 `video-extractor web`
-
-### 部署 Python 后端（长期在线）
-
-**本地跑**
-```bash
-pip install -r requirements.txt   # flask + gunicorn + yt-dlp
-python3 server.py                  # 默认 0.0.0.0:8080
-```
-
-**生产（gunicorn）**
-```bash
-gunicorn --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 600 server:app
-```
-
-**免费云一键部署**（任选，配置已内置）：
-
-| 平台 | 配置 | 免费特点 |
-|---|---|---|
-| Render | `render.yaml` | 免费但闲置 15 分钟休眠，首次访问需等唤醒 |
-| Koyeb | `koyeb.yaml` | 免费持续在线不休眠，需 Docker Hub/GHCR 镜像 |
-| Fly.io | `fly.toml` | 免费额度自动停起，`fly launch` 部署 |
-
-Docker 部署：`docker build -t video-extractor . && docker run -p 8080:8080 video-extractor`
-
-有后端后网页的"⬇️ 下载"页签自动出现，可在线下载 B站/YouTube 视频。
-
-> GUI 需要 `tkinter`：Ubuntu 安装 `sudo apt install python3-tk`。
 
 ## 依赖
 

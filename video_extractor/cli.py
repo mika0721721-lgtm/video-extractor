@@ -118,11 +118,6 @@ pb.add_argument("-q", "--quiet", action="store_true", help="静默日志")
 # ---- gui ----
 pg = SUBS.add_parser("gui", help="启动图形界面")
 
-# ---- web ----
-pw = SUBS.add_parser("web", help="启动 Web 后端 (Python 提取服务)")
-pw.add_argument("--host", default="0.0.0.0", help="监听地址 (默认 0.0.0.0)")
-pw.add_argument("--port", type=int, default=8080, help="监听端口 (默认 8080)")
-
 
 def main(argv: list[str] | None = None) -> int:
     args = PARSER.parse_args(argv)
@@ -178,8 +173,6 @@ def _dispatch(args: argparse.Namespace) -> int:
         return _run_batch(args)
     elif args.command == "gui":
         return _run_gui()
-    elif args.command == "web":
-        return _run_web(args)
     else:
         PARSER.print_help()
         return 1
@@ -225,13 +218,6 @@ def _run_gui() -> int:
     from .gui import launch
 
     launch()
-    return 0
-
-
-def _run_web(args: argparse.Namespace) -> int:
-    from ..server import app
-
-    app.run(host=args.host, port=args.port, debug=False, threaded=True)
     return 0
 
 
